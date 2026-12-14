@@ -19,7 +19,19 @@ def dang_ky(ma_lop, ma_sv):
  return False
 
 def xem_lop():
- pass
+ tong_so_sv = 0
+
+ for item in lop:
+  so_sv = len(item["ds_sv"])
+  tong_so_sv += so_sv
+  print(
+   f"Mã lớp: {item['ma']} | Tên lớp: {item['ten']} | "
+   f"Số sinh viên: {so_sv}/{item['si_so']}"
+  )
+
+ return tong_so_sv * HOC_PHI
+
+
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
  pass
 if __name__ == "__main__":
