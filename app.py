@@ -33,6 +33,31 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
- pass
+ lop_cu_data = None
+ lop_moi_data = None
+
+ for item in lop:
+  if item["ma"] == lop_cu:
+   lop_cu_data = item
+  if item["ma"] == lop_moi:
+   lop_moi_data = item
+
+ if lop_cu_data is None or lop_moi_data is None:
+  return False
+
+ if ma_sv not in lop_cu_data["ds_sv"]:
+  return False
+
+ if ma_sv in lop_moi_data["ds_sv"]:
+  return False
+
+ if len(lop_moi_data["ds_sv"]) >= lop_moi_data["si_so"]:
+  return False
+
+ lop_cu_data["ds_sv"].remove(ma_sv)
+ lop_moi_data["ds_sv"].append(ma_sv)
+ return True
+
+
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
